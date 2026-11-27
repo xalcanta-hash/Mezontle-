@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEZONTLE | Música y experiencias</title>
+    <meta name="description" content="Descubre música, eventos y experiencias con Mezontle.">
+
+    <!-- CONEXIÓN DEL DISEÑO CSS -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- TIPOGRAFÍAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CONEXIÓN JAVASCRIPT -->
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+        <a href="#" class="logo" data-page="inicio">
+            <span class="logo-icon">M</span>
+            <span>MEZONTLE<span class="purple">.</span></span>
+        </a>
+
+        <p class="menu-title">MENÚ PRINCIPAL</p>
+
+        <nav class="navigation">
+            <button class="nav-button active" data-page="inicio">
+                <span>⌂</span> Inicio
+            </button>
+
+            <button class="nav-button" data-page="explorar">
+                <span>⌕</span> Explorar eventos
+            </button>
+
+            <button class="nav-button" data-page="musica">
+                <span>♫</span> Música
+            </button>
+
+            <button class="nav-button" data-page="favoritos">
+                <span>♡</span> Favoritos
+            </button>
+        </nav>
+
+        <p class="menu-title second-title">DESCUBRE</p>
+
+        <button class="nav-button" data-page="campana">
+            <span>✦</span> Luisito x Mezontle
+            <span class="new-label">NEW</span>
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-card">
+                <span class="purple">✦ EXPERIENCIAS</span>
+                <h3>Tu próxima noche comienza aquí.</h3>
+                <p>Encuentra eventos y descubre nuevos lugares.</p>
+                <button data-page="explorar">Explorar ahora →</button>
+            </div>
+            <small>MEZONTLE © 2026</small>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="mobile-logo">
+                <span class="logo-icon">M</span> MEZONTLE
+            </div>
+
+            <div class="breadcrumb">
+                MEZONTLE <span>/</span> <strong id="current-page">Inicio</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-dot"></span>
+                Descubre algo nuevo
+                <div class="profile">M</div>
+            </div>
+        </header>
+
+
+        <!-- INICIO -->
+        <section class="page active" id="inicio">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">DESCUBRE · CONECTA · VIVE</span>
+                    <h1>La vida sucede<br>fuera de lo <span>común.</span></h1>
+                    <p>Música, eventos y experiencias para disfrutar cada momento.</p>
+
+                    <div class="hero-buttons">
+                        <button class="button-primary" data-page="explorar">
+                            Explorar eventos →
+                        </button>
+                        <button class="button-secondary" data-page="musica">
+                            ♫ Escuchar música
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- BUSCADOR -->
+            <div class="search-area">
+                <span>⌕</span>
+                <input id="home-search" type="search" placeholder="Busca conciertos, fiestas, festivales...">
+                <button id="home-search-button">Buscar</button>
+            </div>
+
+
+            <!-- CATEGORÍAS -->
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">ENCUENTRA TU PLAN</span>
+                    <h2>Explora por categoría</h2>
+                </div>
+            </div>
+
+            <div class="categories">
+                <button class="category category-one" data-category="Música">
+                    <span>♫</span>
+                    <strong>Música</strong>
+                    <small>Sonidos que conectan</small>
+                </button>
+
+                <button class="category category-two" data-category="Fiestas">
+                    <span>✧</span>
+                    <strong>Fiestas</strong>
+                    <small>Que comience la noche</small>
+                </button>
+
+                <button class="category category-three" data-category="Festivales">
+                    <span>✦</span>
+                    <strong>Festivales</strong>
+                    <small>Momentos únicos</small>
+                </button>
+
+                <button class="category category-four" data-category="Experiencias">
+                    <span>◇</span>
+                    <strong>Experiencias</strong>
+                    <small>Algo diferente</small>
+                </button>
+            </div>
+
+
+            <!-- EVENTOS DESTACADOS -->
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">SELECCIÓN MEZONTLE</span>
+                    <h2>Eventos destacados</h2>
+                </div>
+                <button class="see-all" data-page="explorar">Ver todos →</button>
+            </div>
+
+            <div class="event-grid" id="home-events"></div>
+
+
+            <!-- BANNER LUISITO -->
+            <div class="home-campaign">
+                <div>
+                    <span class="eyebrow">MEZONTLE PRESENTA</span>
+                    <h2>El perreo tiene<br>nuevo <span>destino.</span></h2>
+                    <p>Una propuesta de música, entretenimiento y cultura digital.</p>
+                    <button class="button-primary" data-page="campana">
+                        Descubrir campaña →
+                    </button>
+                </div>
+                <div class="banner-decoration">M<span>×</span></div>
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORAR -->
+        <section class="page" id="explorar">
+
+            <div class="page-heading">
+                <span class="eyebrow">ENCUENTRA TU SIGUIENTE PLAN</span>
+                <h1>Explora <span>experiencias.</span></h1>
+                <p>Descubre eventos que se convertirán en recuerdos.</p>
+            </div>
+
+            <div class="filter-area">
+                <div class="search-area">
+                    <span>⌕</span>
+                    <input type="search" id="event-search" placeholder="Buscar eventos...">
+                </div>
+
+                <select id="event-filter">
+                    <option value="Todos">Todas las categorías</option>
+                    <option value="Música">Música</option>
+                    <option value="Fiestas">Fiestas</option>
+                    <option value="Festivales">Festivales</option>
+                    <option value="Experiencias">Experiencias</option>
+                </select>
+            </div>
+
+            <p class="results" id="results">Todos los eventos</p>
+
+            <div class="event-grid" id="all-events"></div>
+
+        </section>
+
+
+        <!-- MÚSICA -->
+        <section class="page" id="musica">
+
+            <div class="page-heading">
+                <span class="eyebrow">TU BANDA SONORA</span>
+                <h1>Escucha el <span>momento.</span></h1>
+                <p>Encuentra música para cada experiencia.</p>
+            </div>
+
+            <div class="music-hero">
+                <div>
+                    <span class="eyebrow">PLAYLIST DESTACADA</span>
+                    <h2>La Playlist<br>del <span>Perreo.</span></h2>
+                    <p>Ritmo, energía y sonidos urbanos para encender el ambiente.</p>
+                    <button class="button-primary" data-play="0">▶ Reproducir</button>
+                </div>
+                <div class="music-art">
+                    <div class="music-circle">M</div>
+                    <span>MEZONTLE MUSIC</span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">DESCUBRE NUEVOS SONIDOS</span>
+                    <h2>Playlists para ti</h2>
+                </div>
+            </div>
+
+            <div class="playlist-grid">
+                <button class="playlist" data-play="0">
+                    <div class="playlist-cover cover-one">♫</div>
+                    <strong>La Playlist del Perreo</strong>
+                    <small>Urbano · Reguetón</small>
+                </button>
+
+                <button class="playlist" data-play="1">
+                    <div class="playlist-cover cover-two">✦</div>
+                    <strong>Night Vibes</strong>
+                    <small>Electrónica · Dance</small>
+                </button>
+
+                <button class="playlist" data-play="2">
+                    <div class="playlist-cover cover-three">◈</div>
+                    <strong>Good Energy</strong>
+                    <small>Pop · Hits</small>
+                </button>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">MÚSICA DE DEMOSTRACIÓN</span>
+                    <h2>Escucha una muestra</h2>
+                </div>
+            </div>
+
+            <div class="track-list">
+                <button class="track" data-play="0">
+                    <span>01</span>
+                    <span class="track-icon">♫</span>
+                    <span class="track-name"><strong>Urban Nights</strong><small>Mezontle Mix</small></span>
+                    <span class="track-type">Urbano</span>
+                    <span>▶</span>
+                </button>
+
+                <button class="track" data-play="1">
+                    <span>02</span>
+                    <span class="track-icon">✦</span>
+                    <span class="track-name"><strong>Electric Dreams</strong><small>Mezontle Mix</small></span>
+                    <span class="track-type">Electrónica</span>
+                    <span>▶</span>
+                </button>
+
+                <button class="track" data-play="2">
+                    <span>03</span>
+                    <span class="track-icon">◈</span>
+                    <span class="track-name"><strong>Good Energy</strong><small>Mezontle Mix</small></span>
+                    <span class="track-type">Pop</span>
+                    <span>▶</span>
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- FAVORITOS -->
+        <section class="page" id="favoritos">
+
+            <div class="page-heading">
+                <span class="eyebrow">TU COLECCIÓN PERSONAL</span>
+                <h1>Tus <span>favoritos.</span></h1>
+                <p>Los eventos que quieres recordar.</p>
+            </div>
+
+            <div class="event-grid" id="favorite-events"></div>
+
+            <div class="empty-state" id="empty-favorites">
+                <div>♡</div>
+                <h2>Aún no tienes favoritos</h2>
+                <p>Guarda tus eventos preferidos para encontrarlos aquí.</p>
+                <button class="button-primary" data-page="explorar">Explorar eventos</button>
+            </div>
+
+        </section>
+
+
+        <!-- CAMPAÑA -->
+        <section class="page" id="campana">
+
+            <div class="collab-hero">
+                <div class="collab-copy">
+                    <span class="eyebrow">CONCEPTO CREATIVO DE CAMPAÑA</span>
+                    <h1>MEZONTLE <span>×</span><br>LUISITO COMUNICA</h1>
+                    <h2>LA PLAYLIST DEL PERREO.</h2>
+                    <p>
+                        Una propuesta que conecta entretenimiento,
+                        cultura digital y música urbana en una sola experiencia.
+                    </p>
+                    <button class="button-primary" data-play="0">
+                        ▶ Escuchar playlist
+                    </button>
+                </div>
+
+                <div class="collab-disc">
+                    <div class="disc-center">M</div>
+                </div>
+            </div>
+
+            <div class="collab-grid">
+                <article>
+                    <span>01 / CONCEPTO</span>
+                    <h3>Una colaboración con personalidad.</h3>
+                    <p>Integrar el entretenimiento digital con la propuesta musical y de experiencias de Mezontle.</p>
+                </article>
+
+                <article>
+                    <span>02 / EXPERIENCIA</span>
+                    <h3>La música como protagonista.</h3>
+                    <p>Una playlist urbana acompañada de contenido creativo y experiencias para compartir.</p>
+                </article>
+
+                <article>
+                    <span>03 / OBJETIVO</span>
+                    <h3>Conectar con nuevas audiencias.</h3>
+                    <p>Acercar la plataforma a jóvenes interesados en música, tendencias y entretenimiento.</p>
+                </article>
+            </div>
+
+            <div class="collab-bottom">
+                <div>
+                    <span class="eyebrow">EL SONIDO DE MEZONTLE</span>
+                    <h2>La noche tiene su propio ritmo.</h2>
+                    <p>Descubre la propuesta musical.</p>
+                </div>
+                <button class="button-primary" data-play="0">▶ Reproducir</button>
+            </div>
+
+            <p class="disclaimer">Propuesta académica y conceptual. No representa una colaboración oficial confirmada con Luisito Comunica.</p>
+
+        </section>
+
+
+        <footer class="footer">
+            <h3>MEZONTLE<span>.</span></h3>
+            <p>Descubre. Conecta. Vive.</p>
+            <small>© 2026 Mezontle · Proyecto conceptual</small>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MENÚ PARA CELULAR -->
+<nav class="mobile-nav">
+    <button class="active" data-page="inicio"><span>⌂</span>Inicio</button>
+    <button data-page="explorar"><span>⌕</span>Explorar</button>
+    <button data-page="musica"><span>♫</span>Música</button>
+    <button data-page="favoritos"><span>♡</span>Favoritos</button>
+</nav>
+
+
+<!-- REPRODUCTOR -->
+<div class="player">
+    <div class="player-info">
+        <div class="player-icon">♫</div>
+        <div>
+            <strong id="song-title">Mezontle Radio</strong>
+            <small id="song-artist">Selecciona una canción</small>
+        </div>
+    </div>
+
+    <div class="player-center">
+        <button id="play-toggle">▶</button>
+        <div class="timeline">
+            <span id="time-current">0:00</span>
+            <input type="range" id="song-progress" min="0" max="100" value="0">
+            <span id="time-total">0:00</span>
+        </div>
+    </div>
+    <span class="player-note">MEZONTLE MUSIC</span>
+</div>
+
+
+<!-- VENTANA DE EVENTOS -->
+<div class="modal" id="event-modal">
+    <div class="modal-box">
+        <button id="modal-close" class="modal-close">×</button>
+        <img id="modal-image" src="" alt="Evento">
+        <div class="modal-body">
+            <span class="eyebrow" id="modal-category"></span>
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+            <div class="modal-details">
+                <span id="modal-date"></span>
+                <span id="modal-place"></span>
+                <strong id="modal-price"></strong>
+            </div>
+            <button id="modal-favorite" class="button-primary">♡ Guardar favorito</button>
+            <small>Evento ilustrativo de demostración.</small>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>
